@@ -1,0 +1,48 @@
+# --- Secrets / personal ---
+.env
+.env.*
+!.env.example
+hero/.env
+.claude/
+**/.claude/
+.streamlit/secrets.toml
+_probe*.py
+_probe*.jpg
+_aerial.jpg
+CURSOR_YOLO_FIX_PROMPT.md
+
+# --- Documents (not code) ---
+*.pdf
+*.pptx
+*.docx
+build_research_pdf.py
+make_overview_pdf.py
+make_research_pdf.py
+generate_docs_pdf.py
+
+# --- Model weights / large artifacts ---
+*.pt
+*.pth
+*.onnx
+*.pkl
+runs/
+results/
+media__*.png
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# --- Node (hero frontend) ---
+node_modules/
+hero/dist/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

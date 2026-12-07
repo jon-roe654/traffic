@@ -1,0 +1,37 @@
+detector_training:
+  epochs: 150
+  batch_size: 16
+  img_size: 640
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01               # final LR = lr0 * lrf
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  lr_schedule: cosine
+  val_interval: 5
+  save_best_metric: mAP@0.5
+  gradient_accumulation: 1   # increase to 2 if GPU OOM
+  device: cuda               # fallback: cpu
+
+predictor_training:
+  epochs: 100
+  batch_size: 32
+  optimizer: AdamW
+  lr: 0.0005
+  weight_decay: 0.0001
+  scheduler: ReduceLROnPlateau
+  patience: 10
+  factor: 0.5
+  window_size: 30
+  stride: 1
+  predict_horizon: 5         # next 5 frames
+  seeds: [42, 123, 456]     # 3 seeds for CI
+  device: cuda
+
+paths:
+  data_root: data/
+  checkpoint_dir: results/checkpoints/
+  figure_dir: results/figures/
+  table_dir: results/tables/
+  log_dir: results/logs/
+  feature_dir: data/features/

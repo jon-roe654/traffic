@@ -1,0 +1,58 @@
+detector:
+  model: yolov11x
+  weights: yolo11x.pt   # Ultralytics pretrained COCO weights
+  backbone: CSPDarkNet-X
+  neck: BiFPN
+  head: anchor-free
+  conf_threshold: 0.40
+  iou_threshold: 0.45
+  img_size: 640
+
+  dcbam:
+    enabled: true
+    insert_after_stages: [3, 4]   # CSPDarkNet stage indices
+    channel_reduction: 16
+    spatial_kernel: 7
+    deformable_groups: 1
+
+  loss:
+    lambda_box: 7.5
+    lambda_obj: 0.5
+    lambda_cls: 0.5
+
+feature_extractor:
+  fpn_layers: [P3, P4, P5]
+  raw_dim: 512
+
+feature_selector:
+  mi_top_k: 200
+  rfe_n_features: 128
+  lasso_cv: 5
+  final_features: 64
+
+bttp:
+  input_dim: 64          # selected features
+  d_model: 256
+  nhead: 4
+  transformer_layers: 2
+  lstm_hidden: 256
+  lstm_layers: 2
+  seq_len: 30            # 30-frame sliding window
+  dropout: 0.1
+  fusion_dropout: 0.2
+
+  heads:
+    regression: [256, 64, 1]   # density output
+    classification: 4           # congestion classes
+    trend: 3                    # flow trend classes
+
+  loss_weights:
+    density: 0.6
+    congestion: 0.3
+    trend: 0.1
+
+congestion_thresholds:
+  free: 0.2
+  light: 0.5
+  moderate: 0.8
+  # heavy: > 0.8

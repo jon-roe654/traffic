@@ -1,0 +1,46 @@
+dataset:
+  primary: visdrone2022
+  secondary: uavdt
+  pretrain: dota_v2
+
+visdrone2022:
+  root: data/raw/visdrone
+  train_split: 0.67   # 6844 images
+  val_split: 0.054    # 548 images
+  test_split: 0.158   # 1610 images
+  classes:
+    0: pedestrian
+    1: people
+    2: bicycle
+    3: car
+    4: van
+    5: truck
+    6: tricycle
+    7: awning-tricycle
+    8: bus
+    9: motor
+  num_classes: 10
+  img_size: 640
+
+uavdt:
+  root: data/raw/uavdt
+  classes:
+    0: car
+    1: truck
+    2: bus
+  num_classes: 3
+
+mix_ratio:
+  visdrone: 0.70
+  uavdt: 0.30
+
+augmentation:
+  mosaic_prob: 0.5
+  mixup_prob: 0.15
+  flip_h_prob: 0.5
+  flip_v_prob: 0.1
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  scale_min: 0.4
+  scale_max: 1.6
